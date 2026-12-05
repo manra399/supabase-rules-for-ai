@@ -1,0 +1,43 @@
+Postgres: 17.11 (Debian 17.11-1.pgdg13+2)
+Cells: rows the person got or changed, 'denied' (no grant), 'blocked' (RLS refused the write), 'n/a' (no such object).
+Bob's token says user_metadata.role = admin, which any user can set on themselves with supabase.auth.updateUser().
+
+== BEFORE (tests/fixtures/before)
+try to ...                                     stranger   second user      owner     
+read Alice's email (profiles)                  1 row      1 row            1 row     
+read Alice's note                              1 row      1 row            1 row     
+change Alice's note                            1 row      1 row            1 row     
+read Alice's message to Carol                  0 rows     1 row            1 row     
+delete Alice's message                         0 rows     1 row            1 row     
+read admin-only reports                        0 rows     1 row            0 rows    
+read Alice's data through a view               1 row      1 row            1 row     
+call a function that returns Alice's email     1 row      1 row            1 row     
+list Alice's files                             0 rows     0 rows           0 rows    
+upload into Alice's folder                     1 row      1 row            1 row     
+
+== BEFORE + stranger-test --fix-sql draft, applied as written
+try to ...                                     stranger   second user      owner     
+read Alice's email (profiles)                  denied     0 rows           1 row     
+read Alice's note                              denied     0 rows           1 row     
+change Alice's note                            denied     0 rows           1 row     
+read Alice's message to Carol                  denied     0 rows           1 row     
+delete Alice's message                         denied     0 rows           1 row     
+read admin-only reports                        denied     0 rows           0 rows    
+read Alice's data through a view               denied     0 rows           1 row     
+call a function that returns Alice's email     denied     denied           denied    
+list Alice's files                             0 rows     0 rows           1 row     
+upload into Alice's folder                     blocked    blocked          1 row     
+
+== AFTER (tests/fixtures/after, written with the rules)
+try to ...                                     stranger   second user      owner     
+read Alice's email (profiles)                  denied     0 rows           1 row     
+read Alice's note                              denied     0 rows           1 row     
+change Alice's note                            denied     0 rows           1 row     
+read Alice's message to Carol                  denied     0 rows           1 row     
+delete Alice's message                         denied     0 rows           1 row     
+read admin-only reports                        denied     0 rows           0 rows    
+read Alice's data through a view               denied     0 rows           1 row     
+call a function that returns Alice's email     n/a        n/a              n/a       
+list Alice's files                             0 rows     0 rows           1 row     
+upload into Alice's folder                     blocked    blocked          1 row     
+

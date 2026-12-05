@@ -1,0 +1,10 @@
+{
+  "name": "stranger-test",
+  "version": "0.1.0",
+  "description": "Stranger-test a Supabase project from its migrations: who can read and change each table, plus a draft fix migration. Local files only.",
+  "author": { "name": "PatchLabs", "url": "https://patchlabs.dev" },
+  "homepage": "https://github.com/manra399/supabase-rules-for-ai",
+  "repository": "https://github.com/manra399/supabase-rules-for-ai",
+  "license": "MIT",
+  "keywords": ["supabase", "rls", "security", "lovable"]
+}

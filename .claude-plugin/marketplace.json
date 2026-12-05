@@ -1,0 +1,19 @@
+{
+  "name": "supabase-rules-for-ai",
+  "owner": { "name": "PatchLabs", "url": "https://patchlabs.dev" },
+  "metadata": {
+    "description": "Safe Supabase rules for AI coding tools, plus a stranger-test skill that reads your migrations and says who can read each table.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "stranger-test",
+      "source": "./",
+      "description": "Reads a Supabase project's migration files and says what a logged-out stranger, a second user and the owner can do with each table, then drafts a fix migration you approve. Local files only.",
+      "version": "0.1.0",
+      "category": "security",
+      "homepage": "https://github.com/manra399/supabase-rules-for-ai",
+      "keywords": ["supabase", "rls", "security", "lovable", "row-level-security"]
+    }
+  ]
+}

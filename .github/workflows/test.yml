@@ -1,0 +1,27 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+  lab:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        pg: ["17", "18"]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the fixtures on real Postgres as stranger, second user and owner
+        run: PG=${{ matrix.pg }} tests/lab/run.sh | tee out.txt
+      - name: Results match the committed lab output
+        run: diff <(tail -n +2 tests/lab/lab-output.txt) <(tail -n +2 out.txt)
